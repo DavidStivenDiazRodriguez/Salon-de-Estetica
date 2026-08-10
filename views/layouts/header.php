@@ -16,6 +16,20 @@
     
     <!-- CSS Principal -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/css/style.css">
+    
+    <!-- CSS Específicos -->
+    <?php
+    $currentPath = isset($_GET['url']) ? $_GET['url'] : 'home';
+    if (strpos($currentPath, 'home') === 0 || $currentPath === '') {
+        echo '<link rel="stylesheet" href="' . BASE_URL . '/public/css/home.css">';
+    } elseif (strpos($currentPath, 'auth') === 0) {
+        echo '<link rel="stylesheet" href="' . BASE_URL . '/public/css/forms.css">';
+    } else {
+        // Dashboards
+        echo '<link rel="stylesheet" href="' . BASE_URL . '/public/css/dashboard.css">';
+        echo '<link rel="stylesheet" href="' . BASE_URL . '/public/css/forms.css">'; // Para tablas, modales y formularios internos
+    }
+    ?>
 </head>
 <body>
     
