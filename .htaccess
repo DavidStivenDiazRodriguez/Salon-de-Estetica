@@ -1,0 +1,53 @@
+# ============================================================
+# GlamStudio - Configuración Apache (.htaccess)
+# 
+# Enruta todas las peticiones al front controller (index.php)
+# para implementar el patrón MVC con URLs limpias.
+# ============================================================
+
+# Activar el motor de reescritura de URLs
+RewriteEngine On
+
+# Establecer la base de reescritura (ajustar si el proyecto
+# no está en la raíz del servidor)
+RewriteBase /glamour-studio/
+
+# ── Regla 1: No reescribir archivos estáticos existentes ────
+# Si el archivo solicitado existe físicamente (CSS, JS, imágenes),
+# servirlo directamente sin pasar por el router.
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# ── Regla 2: No reescribir directorios existentes ───────────
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ── Regla 3: Redirigir todo al front controller ─────────────
+# Captura la URL y la pasa como parámetro 'url' a index.php
+# Ejemplo: /glamour-studio/auth/login → index.php?url=auth/login
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+# ── Seguridad: Bloquear acceso directo a archivos sensibles ──
+# Proteger archivos de configuración, modelos y helpers
+<FilesMatch "\.(php|sql|json|md|log)$">
+    # Permitir solo index.php como punto de entrada
+    <If "%{REQUEST_URI} !~ m#/index\.php$# && %{REQUEST_URI} !~ m#/public/#">
+        # En producción, descomentar las siguientes líneas:
+        # Order deny,allow
+        # Deny from all
+    </If>
+</FilesMatch>
+
+# ── Prevenir listado de directorios ─────────────────────────
+Options -Indexes
+
+# ── Headers de seguridad ────────────────────────────────────
+<IfModule mod_headers.c>
+    # Prevenir clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    # Prevenir MIME type sniffing
+    Header set X-Content-Type-Options "nosniff"
+    # Activar protección XSS del navegador
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# ── Configuración de charset ────────────────────────────────
+AddDefaultCharset UTF-8
