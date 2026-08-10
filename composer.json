@@ -1,0 +1,23 @@
+{
+    "name": "glamstudio/salon-estetica",
+    "description": "GlamStudio - Aplicación web de gestión de citas para salón de estética",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "firebase/php-jwt": "^6.10"
+    },
+    "autoload": {
+        "classmap": [
+            "config/",
+            "models/",
+            "controllers/",
+            "helpers/"
+        ]
+    },
+    "authors": [
+        {
+            "name": "David Stiven Diaz Rodriguez"
+        }
+    ],
+    "license": "MIT"
+}
